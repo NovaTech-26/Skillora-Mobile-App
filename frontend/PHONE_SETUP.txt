@@ -1,0 +1,24 @@
+SKILLORA PHONE INTEGRATION — SETUP
+
+1. Extract the updated Skillora Flutter ZIP on your laptop.
+2. In lib/services/skillora_api_service.dart, change:
+   http://192.168.1.100:8000
+   to your laptop's actual IPv4 address followed by :8000.
+   Find it in Windows Settings > Network & Internet > Wi-Fi (or Ethernet) > your connected network > IPv4 address.
+3. Connect the Android phone and laptop to the same Wi-Fi network.
+4. Extract backend-master-updated.zip. Open the backend folder in your IDE.
+5. Start the FastAPI server using your existing backend run configuration. The backend README documents:
+   uvicorn backend.app.main:app --reload
+   (Run this from the directory containing backend-master; the terminal command is shown only as reference.)
+6. Allow Python through Windows Firewall on Private networks if Windows asks.
+7. Run the Flutter app on the phone. Sign up or sign in. Resume uploads accept PDF/DOCX up to 10 MB.
+
+API endpoint additions:
+- GET /api/auth/me returns the authenticated user's ID and account details. This was added because the existing login endpoint returned a token but not the user ID needed by the profile endpoint.
+
+Important:
+- The IP address in skillora_api_service.dart is a placeholder; the app will not reach your laptop until you replace it.
+- The phone and laptop must remain on the same Wi-Fi network.
+- The backend currently has a development JWT secret in auth.py. Replace it with a strong environment secret before any public deployment.
+- Profile fields supported by the backend are degree, graduation_year, and skills. Experience level remains saved locally in the app because the backend schema has no such field.
+- This source update has not been run through Flutter/Android compilation in this environment.

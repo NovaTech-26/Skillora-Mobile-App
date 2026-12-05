@@ -1,0 +1,39 @@
+
+name: skillora
+description: "Skillora — Career Readiness, Skill Gap Audit, Learning Roadmap & Interview Studio."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # API communication
+  http: ^1.2.2
+
+  # Local and secure storage
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.2
+
+  # Resume file selection
+  file_picker: ^8.1.4
+
+  # Existing Firebase packages - temporarily retained
+  firebase_core: ^3.10.0
+  firebase_auth: ^5.3.0
+  firebase_storage: ^12.2.0
+  cloud_firestore: ^5.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - src/assets/images/

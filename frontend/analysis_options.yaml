@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - web/**
+    - skillora_app.dart
+    - android/**
+
+linter:
+  rules:
+    # Keep default flutter_lints strictness
